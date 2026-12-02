@@ -17,14 +17,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: blog
 
       # Only what the site build reads: site/, the screenshots and icons it
       # shows, the changelogs its changelog page renders, and the app
       # folders it counts (site/src/lib/stats.ts).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: 2hjaito/davish
           path: davish
@@ -35,7 +35,7 @@ jobs:
             CHANGELOG.md
             CHANGELOG.en.md
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: lts/*
           cache: npm
