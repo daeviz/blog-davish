@@ -1,0 +1,55 @@
+name: check
+
+# Builds davish.app with these posts, the way the Davish repo's site workflow
+# does (ADR 0036): a wrong header, a missing picture or broken Markdown fails
+# here instead of on the published site.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: blog
+
+      # Only what the site build reads: site/, the screenshots and icons it
+      # shows, and the changelogs its changelog page renders.
+      - uses: actions/checkout@v4
+        with:
+          repository: 2hjaito/davish
+          path: davish
+          sparse-checkout: |
+            site
+            assets
+            CHANGELOG.md
+            CHANGELOG.en.md
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: davish/site/package-lock.json
+
+      # The site's build clones the blog only when .blog/ is missing.
+      - name: Put the posts where the site reads them
+        run: cp -r blog davish/site/.blog
+
+      - name: Build davish.app
+        working-directory: davish/site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Posts built
+        run: find davish/site/dist -path '*/blog/*/index.html' | sort

@@ -1,0 +1,31 @@
+name: publish
+
+# After a post lands on main and the check passes, ask the Davish repo to
+# rebuild davish.app, which clones this repo at build (ADR 0036).
+#
+# Needs the SITE_TOKEN secret: a fine-grained token with "Actions: Read and
+# write" on 2hjaito/davish only.
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild-site:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Rebuild davish.app
+        env:
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::SITE_TOKEN is not set: davish.app picks up the post on its next build."
+            exit 0
+          fi
+          gh workflow run site.yml --repo 2hjaito/davish --ref main

@@ -1,0 +1,51 @@
+# Davish blog
+
+The posts of [davish.app/blog](https://davish.app/blog/): notes from building [Davish](https://github.com/2hjaito/davish), measurements, how features work, and write-ups from people who use it.
+
+This repo holds the writing only. The site in the Davish repo renders it with the rest of davish.app, so a post looks like the rest of the site without any code here.
+
+## Write a post
+
+Anyone can propose one: open a pull request. There is no contributor agreement to sign. Posts are published under [CC BY 4.0](LICENSE.md), with your name on them.
+
+1. Pick a short slug in lowercase with dashes, for example `ssh-agent-on-windows`. It becomes the address: `davish.app/blog/ssh-agent-on-windows/`.
+2. Create `posts/<slug>/en.md` for English, `posts/<slug>/vi.md` for Vietnamese, or both. The two languages of one post share the slug and link to each other.
+3. Put pictures next to the post and link them relatively: `![Monitor on a NAS](./monitor.jpg)`. JPG or PNG, under 500 KB each, no personal data, real host names or IP addresses in screenshots.
+4. Open the pull request. The check builds the whole site with your post, so a mistake in the header or a broken picture shows up there.
+
+Every post starts with a header:
+
+```yaml
+---
+title: How light is Davish? We measured it
+description: One sentence for the list of posts and for search results.
+date: 2026-12-02
+author: Your Name
+draft: true      # optional: merged but not published until set to false
+cover: ./cover.jpg      # optional
+coverAlt: What the cover shows   # with cover
+---
+```
+
+Write in plain Markdown: headings from `##`, lists, tables, code blocks and quotes. Numbers you measured should say on what machine and how; claims about other apps need a source.
+
+## Preview locally
+
+With the Davish repo next to this one:
+
+```sh
+cd davish/site
+ln -s ../../../daeviz/blog-davish .blog   # once
+npm install
+npm run dev      # then open http://localhost:4321/blog/
+```
+
+Drafts show in `npm run dev` and stay off the published site.
+
+## How publishing works
+
+A merge to `main` runs the check, then asks the Davish repo to rebuild davish.app, which clones this repo at build time. Nothing else to do. See ADR 0036 in the Davish repo for why the blog lives here.
+
+## License
+
+The posts and their pictures are licensed under [CC BY 4.0](LICENSE.md). Code snippets inside posts may also be used under the MIT license.
