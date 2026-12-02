@@ -22,7 +22,8 @@ jobs:
           path: blog
 
       # Only what the site build reads: site/, the screenshots and icons it
-      # shows, and the changelogs its changelog page renders.
+      # shows, the changelogs its changelog page renders, and the app
+      # folders it counts (site/src/lib/stats.ts).
       - uses: actions/checkout@v4
         with:
           repository: 2hjaito/davish
@@ -30,6 +31,7 @@ jobs:
           sparse-checkout: |
             site
             assets
+            frontend/src/apps
             CHANGELOG.md
             CHANGELOG.en.md
 
