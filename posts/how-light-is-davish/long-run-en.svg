@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="760" height="340" rx="14" fill="#ffffff"/>
+<text x="24" y="34" font-size="16" font-weight="600" fill="#1f2430">22 minutes with Terminal, Monitor, Files and Docker open</text>
+<line x1="64" y1="296.0" x2="570" y2="296.0" stroke="#e5e7eb"/>
+<text x="56" y="300.0" font-size="12" fill="#6b7280" text-anchor="end">0 MB</text>
+<line x1="64" y1="248.0" x2="570" y2="248.0" stroke="#e5e7eb"/>
+<text x="56" y="252.0" font-size="12" fill="#6b7280" text-anchor="end">100 MB</text>
+<line x1="64" y1="200.0" x2="570" y2="200.0" stroke="#e5e7eb"/>
+<text x="56" y="204.0" font-size="12" fill="#6b7280" text-anchor="end">200 MB</text>
+<line x1="64" y1="152.0" x2="570" y2="152.0" stroke="#e5e7eb"/>
+<text x="56" y="156.0" font-size="12" fill="#6b7280" text-anchor="end">300 MB</text>
+<line x1="64" y1="104.0" x2="570" y2="104.0" stroke="#e5e7eb"/>
+<text x="56" y="108.0" font-size="12" fill="#6b7280" text-anchor="end">400 MB</text>
+<line x1="64" y1="56.0" x2="570" y2="56.0" stroke="#e5e7eb"/>
+<text x="56" y="60.0" font-size="12" fill="#6b7280" text-anchor="end">500 MB</text>
+<text x="64.0" y="318" font-size="12" fill="#6b7280" text-anchor="middle">0</text>
+<text x="148.3" y="318" font-size="12" fill="#6b7280" text-anchor="middle">4</text>
+<text x="232.7" y="318" font-size="12" fill="#6b7280" text-anchor="middle">8</text>
+<text x="317.0" y="318" font-size="12" fill="#6b7280" text-anchor="middle">12</text>
+<text x="401.3" y="318" font-size="12" fill="#6b7280" text-anchor="middle">16</text>
+<text x="485.7" y="318" font-size="12" fill="#6b7280" text-anchor="middle">20</text>
+<text x="570.0" y="318" font-size="12" fill="#6b7280" text-anchor="middle">24</text>
+<text x="317.0" y="334" font-size="12" fill="#6b7280" text-anchor="middle">minutes</text>
+<path d="M116.7,104.8 L158.9,94.7 L201.0,94.2 L243.2,110.5 L285.4,92.8 L327.5,87.5 L369.7,143.2 L411.9,147.5 L454.0,104.8 L496.2,91.8 L538.4,101.9" fill="none" stroke="#1f2430" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="116.7" cy="104.8" r="2.6" fill="#1f2430"/>
+<circle cx="158.9" cy="94.7" r="2.6" fill="#1f2430"/>
+<circle cx="201.0" cy="94.2" r="2.6" fill="#1f2430"/>
+<circle cx="243.2" cy="110.5" r="2.6" fill="#1f2430"/>
+<circle cx="285.4" cy="92.8" r="2.6" fill="#1f2430"/>
+<circle cx="327.5" cy="87.5" r="2.6" fill="#1f2430"/>
+<circle cx="369.7" cy="143.2" r="2.6" fill="#1f2430"/>
+<circle cx="411.9" cy="147.5" r="2.6" fill="#1f2430"/>
+<circle cx="454.0" cy="104.8" r="2.6" fill="#1f2430"/>
+<circle cx="496.2" cy="91.8" r="2.6" fill="#1f2430"/>
+<circle cx="538.4" cy="101.9" r="2.6" fill="#1f2430"/>
+<path d="M116.7,186.1 L158.9,176.0 L201.0,175.0 L243.2,190.9 L285.4,175.0 L327.5,176.0 L369.7,189.4 L411.9,194.2 L454.0,188.0 L496.2,175.5 L538.4,187.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="116.7" cy="186.1" r="2.6" fill="#e5484d"/>
+<circle cx="158.9" cy="176.0" r="2.6" fill="#e5484d"/>
+<circle cx="201.0" cy="175.0" r="2.6" fill="#e5484d"/>
+<circle cx="243.2" cy="190.9" r="2.6" fill="#e5484d"/>
+<circle cx="285.4" cy="175.0" r="2.6" fill="#e5484d"/>
+<circle cx="327.5" cy="176.0" r="2.6" fill="#e5484d"/>
+<circle cx="369.7" cy="189.4" r="2.6" fill="#e5484d"/>
+<circle cx="411.9" cy="194.2" r="2.6" fill="#e5484d"/>
+<circle cx="454.0" cy="188.0" r="2.6" fill="#e5484d"/>
+<circle cx="496.2" cy="175.5" r="2.6" fill="#e5484d"/>
+<circle cx="538.4" cy="187.0" r="2.6" fill="#e5484d"/>
+<path d="M116.7,237.4 L158.9,237.4 L201.0,238.4 L243.2,238.9 L285.4,237.4 L327.5,231.2 L369.7,273.4 L411.9,273.0 L454.0,236.5 L496.2,236.0 L538.4,234.6" fill="none" stroke="#f5a524" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="116.7" cy="237.4" r="2.6" fill="#f5a524"/>
+<circle cx="158.9" cy="237.4" r="2.6" fill="#f5a524"/>
+<circle cx="201.0" cy="238.4" r="2.6" fill="#f5a524"/>
+<circle cx="243.2" cy="238.9" r="2.6" fill="#f5a524"/>
+<circle cx="285.4" cy="237.4" r="2.6" fill="#f5a524"/>
+<circle cx="327.5" cy="231.2" r="2.6" fill="#f5a524"/>
+<circle cx="369.7" cy="273.4" r="2.6" fill="#f5a524"/>
+<circle cx="411.9" cy="273.0" r="2.6" fill="#f5a524"/>
+<circle cx="454.0" cy="236.5" r="2.6" fill="#f5a524"/>
+<circle cx="496.2" cy="236.0" r="2.6" fill="#f5a524"/>
+<circle cx="538.4" cy="234.6" r="2.6" fill="#f5a524"/>
+<path d="M116.7,276.3 L158.9,276.3 L201.0,275.8 L243.2,275.8 L285.4,275.4 L327.5,275.4 L369.7,275.4 L411.9,275.4 L454.0,275.4 L496.2,275.4 L538.4,275.4" fill="none" stroke="#5b5bd6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="116.7" cy="276.3" r="2.6" fill="#5b5bd6"/>
+<circle cx="158.9" cy="276.3" r="2.6" fill="#5b5bd6"/>
+<circle cx="201.0" cy="275.8" r="2.6" fill="#5b5bd6"/>
+<circle cx="243.2" cy="275.8" r="2.6" fill="#5b5bd6"/>
+<circle cx="285.4" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="327.5" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="369.7" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="411.9" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="454.0" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="496.2" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<circle cx="538.4" cy="275.4" r="2.6" fill="#5b5bd6"/>
+<line x1="594" y1="68" x2="612" y2="68" stroke="#1f2430" stroke-width="3"/>
+<text x="620" y="72" font-size="13" fill="#1f2430">Total</text>
+<line x1="594" y1="94" x2="612" y2="94" stroke="#e5484d" stroke-width="3"/>
+<text x="620" y="98" font-size="13" fill="#1f2430">Page (WebContent)</text>
+<line x1="594" y1="120" x2="612" y2="120" stroke="#f5a524" stroke-width="3"/>
+<text x="620" y="124" font-size="13" fill="#1f2430">GPU process</text>
+<line x1="594" y1="146" x2="612" y2="146" stroke="#5b5bd6" stroke-width="3"/>
+<text x="620" y="150" font-size="13" fill="#1f2430">Davish (Go)</text>
+</svg>

@@ -8,6 +8,8 @@ draft: true
 
 Davish vẽ cả một màn hình nền cho server của bạn: thanh menu với số liệu chạy trực tiếp, Dock, và các cửa sổ Terminal, Files, Monitor, Docker…, tất cả qua SSH, không cài gì lên server. Câu hỏi hợp lý là nó tốn bao nhiêu tài nguyên trên máy của bạn. Nên mình đã đo.
 
+![Davish kết nối một server test qua SSH, đang mở Docker, thanh menu có số liệu trực tiếp](./connected.jpg)
+
 ## Tóm tắt
 
 - **Dưới 20 MB để tải về**: Linux 8 MB (`.deb`), Windows 9,6 MB, macOS 18,9 MB (một bản chạy cho cả Intel lẫn Apple Silicon).
@@ -36,9 +38,13 @@ Davish vẽ cả một màn hình nền cho server của bạn: thanh menu với
 | Mười hai app cùng lúc | 395 MB | 4% |
 | Bốn app, ẩn Davish (⌘H) | 396 MB | 1,9% |
 
+![RAM theo những gì đang mở: tiến trình của Davish giữ khoảng 40–55 MB, phần còn lại là WebKit](./memory-vi.svg)
+
 Riêng tiến trình của Davish, viết bằng Go, chiếm 40–56 MB trong số đó. Phần còn lại là WebKit, bộ máy macOS dùng để vẽ giao diện. Chỉ riêng tiến trình GPU của nó đã dao động từ khoảng 40 tới 125 MB tùy thứ đang hiện trên màn hình, và đó là phần lớn chênh lệch giữa các mẫu đo.
 
 Một tab Terminal có 10.000 dòng lịch sử tốn thêm 20–25 MB.
+
+![Năm tab Terminal, mỗi tab đã in 10.000 dòng](./five-tabs.jpg)
 
 Khi đang kết nối, Davish đọc CPU, RAM, ổ đĩa và mạng của server mỗi hai giây cho thanh menu và Monitor. Đó là 3–6% của một nhân. Khi ẩn, nó chậm lại còn 30 giây một lần, vẫn đủ để cảnh báo.
 
@@ -51,6 +57,8 @@ Mình cũng đo từng khung hình khi Davish cuộn một danh sách dài và k
 ## Theo thời gian
 
 Một app chạy lâu mà ăn dần bộ nhớ còn tệ hơn một app khởi đầu đã nặng. Với Terminal, Monitor, Files và Docker mở suốt 22 phút, tiến trình của Davish đứng yên ở 41–43 MB, còn bộ nhớ của trang lên xuống theo kiểu răng cưa của việc dọn rác thông thường, không tăng dần.
+
+![RAM trong 22 phút: tiến trình của Davish đứng yên, trang lên xuống, không có gì tăng dần](./long-run-vi.svg)
 
 ## Những gì chưa đo
 

@@ -8,6 +8,8 @@ draft: true
 
 Davish draws a whole desktop for your servers: a menu bar with live readings, a Dock, and windows for Terminal, Files, Monitor, Docker and more, all over SSH with nothing installed on the server. A fair question is what that costs on your own machine. So we measured it.
 
+![Davish connected to a test server over SSH, with Docker open and live readings in the menu bar](./connected.jpg)
+
 ## The short version
 
 - **Under 20 MB to download**: 8 MB for Linux (`.deb`), 9.6 MB for Windows, 18.9 MB for macOS (one build for both Intel and Apple Silicon).
@@ -36,9 +38,13 @@ Davish draws a whole desktop for your servers: a menu bar with live readings, a 
 | Twelve apps at once | 395 MB | 4% |
 | Four apps, Davish hidden (⌘H) | 396 MB | 1.9% |
 
+![Memory by what is open: Davish's own process stays around 40 to 55 MB, the rest is WebKit](./memory-en.svg)
+
 Davish's own process, written in Go, holds 40 to 56 MB of that. The rest is the WebKit engine macOS uses to draw the interface. Its GPU process alone moves between about 40 and 125 MB depending on what is on screen, which is most of the spread between samples.
 
 A Terminal tab with 10,000 lines of history adds 20 to 25 MB.
+
+![Five Terminal tabs, each after printing 10,000 lines](./five-tabs.jpg)
 
 Connected, Davish reads the server's CPU, memory, disk and network every two seconds for the menu bar and Monitor. That is the 3 to 6% of one core. Hidden, it slows to every 30 seconds, still enough for alerts.
 
@@ -51,6 +57,8 @@ We also timed every frame while Davish scrolled a long list and dragged a window
 ## Over time
 
 A long-running app that slowly eats memory is worse than one that starts big. With Terminal, Monitor, Files and Docker open for 22 minutes, Davish's own process stayed flat at 41 to 43 MB and the page's memory went up and down in the saw-tooth of normal garbage collection, without climbing.
+
+![Memory over 22 minutes: Davish's own process stays flat, the page goes up and down, nothing climbs](./long-run-en.svg)
 
 ## What we have not measured yet
 

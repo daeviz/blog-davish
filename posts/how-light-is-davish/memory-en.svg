@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="760" height="360" rx="14" fill="#ffffff"/>
+<text x="24" y="36" font-size="16" font-weight="600" fill="#1f2430">Memory by what is open (median of 3 runs, Apple M5 Pro)</text>
+<line x1="250.0" y1="56" x2="250.0" y2="312" stroke="#e5e7eb"/>
+<text x="250.0" y="330" font-size="12" fill="#6b7280" text-anchor="middle">0 MB</text>
+<line x1="347.8" y1="56" x2="347.8" y2="312" stroke="#e5e7eb"/>
+<text x="347.8" y="330" font-size="12" fill="#6b7280" text-anchor="middle">100 MB</text>
+<line x1="445.6" y1="56" x2="445.6" y2="312" stroke="#e5e7eb"/>
+<text x="445.6" y="330" font-size="12" fill="#6b7280" text-anchor="middle">200 MB</text>
+<line x1="543.3" y1="56" x2="543.3" y2="312" stroke="#e5e7eb"/>
+<text x="543.3" y="330" font-size="12" fill="#6b7280" text-anchor="middle">300 MB</text>
+<line x1="641.1" y1="56" x2="641.1" y2="312" stroke="#e5e7eb"/>
+<text x="641.1" y="330" font-size="12" fill="#6b7280" text-anchor="middle">400 MB</text>
+<text x="238" y="84.0" font-size="14" fill="#1f2430" text-anchor="end">No server</text>
+<rect x="250" y="64" width="39.1" height="30" rx="4" fill="#5b5bd6"/>
+<rect x="289.1" y="64" width="111.5" height="30" fill="#c7cde0"/>
+<text x="408.6" y="84.0" font-size="14" font-weight="600" fill="#1f2430">154 MB</text>
+<text x="238" y="132.0" font-size="14" fill="#1f2430" text-anchor="end">1 server</text>
+<rect x="250" y="112" width="40.1" height="30" rx="4" fill="#5b5bd6"/>
+<rect x="290.1" y="112" width="157.4" height="30" fill="#c7cde0"/>
+<text x="455.5" y="132.0" font-size="14" font-weight="600" fill="#1f2430">202 MB</text>
+<text x="238" y="180.0" font-size="14" fill="#1f2430" text-anchor="end">5 Terminal tabs × 10,000 lines</text>
+<rect x="250" y="160" width="51.8" height="30" rx="4" fill="#5b5bd6"/>
+<rect x="301.8" y="160" width="292.4" height="30" fill="#c7cde0"/>
+<text x="602.2" y="180.0" font-size="14" font-weight="600" fill="#1f2430">352 MB</text>
+<text x="238" y="228.0" font-size="14" fill="#1f2430" text-anchor="end">4 apps</text>
+<rect x="250" y="208" width="42.0" height="30" rx="4" fill="#5b5bd6"/>
+<rect x="292.0" y="208" width="308.0" height="30" fill="#c7cde0"/>
+<text x="608.0" y="228.0" font-size="14" font-weight="600" fill="#1f2430">358 MB</text>
+<text x="238" y="276.0" font-size="14" fill="#1f2430" text-anchor="end">12 apps</text>
+<rect x="250" y="256" width="43.0" height="30" rx="4" fill="#5b5bd6"/>
+<rect x="293.0" y="256" width="343.2" height="30" fill="#c7cde0"/>
+<text x="644.2" y="276.0" font-size="14" font-weight="600" fill="#1f2430">395 MB</text>
+<rect x="250" y="338" width="12" height="12" rx="2" fill="#5b5bd6"/>
+<text x="268" y="348" font-size="12" fill="#6b7280">Davish (Go)</text>
+<rect x="370" y="338" width="12" height="12" rx="2" fill="#c7cde0"/>
+<text x="388" y="348" font-size="12" fill="#6b7280">WebKit: page, GPU, network</text>
+</svg>
