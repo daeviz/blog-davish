@@ -3,7 +3,7 @@ title: How light is Davish? We measured it
 description: Download size, start time, memory and frame rate of Davish 1.15, measured over real SSH with up to twelve apps open.
 date: 2026-12-02
 author: Dang Tran
-draft: true
+draft: false
 ---
 
 Davish draws a whole desktop for your servers: a menu bar with live readings, a Dock, and windows for Terminal, Files, Monitor, Docker and more, all over SSH with nothing installed on the server. A fair question is what that costs on your own machine. So we measured it.

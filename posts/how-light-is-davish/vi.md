@@ -3,7 +3,7 @@ title: Davish nhẹ cỡ nào? Mình đã đo thử
 description: Dung lượng tải về, thời gian mở, RAM và tốc độ khung hình của Davish 1.15, đo qua SSH thật với tối đa mười hai app cùng mở.
 date: 2026-12-02
 author: Dang Tran
-draft: true
+draft: false
 ---
 
 Davish vẽ cả một màn hình nền cho server của bạn: thanh menu với số liệu chạy trực tiếp, Dock, và các cửa sổ Terminal, Files, Monitor, Docker…, tất cả qua SSH, không cài gì lên server. Câu hỏi hợp lý là nó tốn bao nhiêu tài nguyên trên máy của bạn. Nên mình đã đo.
