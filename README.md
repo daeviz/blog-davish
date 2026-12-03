@@ -9,7 +9,7 @@ This repo holds the writing only. The site in the Davish repo renders it with th
 Anyone can propose one: open a pull request. There is no contributor agreement to sign. Posts are published under [CC BY 4.0](LICENSE.md), with your name on them.
 
 1. Pick a short slug in lowercase with dashes, for example `ssh-agent-on-windows`. It becomes the address: `davish.app/blog/ssh-agent-on-windows/`.
-2. Create `posts/<slug>/en.md` for English, `posts/<slug>/vi.md` for Vietnamese, or both. The two languages of one post share the slug and link to each other.
+2. Create `posts/<slug>/en.md` for English, and any of `vi.md` (Vietnamese), `zh.md` (Chinese), `ko.md` (Korean) and `fr.md` (French). The languages of one post share the slug and link to each other; a language a post is not written in shows its English version.
 3. Put pictures next to the post and link them relatively: `![Monitor on a NAS](./monitor.jpg)`. Screenshots as JPG or PNG under 500 KB each, charts as SVG. No personal data, real host names or IP addresses in screenshots, and give every picture a description in the brackets.
 4. Open the pull request. The check builds the whole site with your post, so a mistake in the header or a broken picture shows up there.
 
