@@ -1,10 +1,10 @@
 name: publish
 
-# After a post lands on main and the check passes, ask the Davish repo to
+# After a post lands on main and the check passes, ask daeviz/davish-web to
 # rebuild davish.app, which clones this repo at build (ADR 0036).
 #
 # Needs the SITE_TOKEN secret: a fine-grained token with "Actions: Read and
-# write" on 2hjaito/davish only.
+# write" on daeviz/davish-web only.
 on:
   workflow_run:
     workflows: [check]
@@ -28,4 +28,4 @@ jobs:
             echo "::warning::SITE_TOKEN is not set: davish.app picks up the post on its next build."
             exit 0
           fi
-          gh workflow run site.yml --repo 2hjaito/davish --ref main
+          gh workflow run site.yml --repo daeviz/davish-web --ref main
