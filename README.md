@@ -10,8 +10,9 @@ Anyone can propose one: open a pull request. There is no contributor agreement t
 
 1. Pick a short slug in lowercase with dashes, for example `ssh-agent-on-windows`. It becomes the address: `davish.app/blog/ssh-agent-on-windows/`.
 2. Create `posts/<slug>/en.md` for English, and any of `vi.md` (Vietnamese), `zh.md` (Chinese), `ko.md` (Korean) and `fr.md` (French). The languages of one post share the slug and link to each other; a language a post is not written in shows its English version.
-3. Put pictures next to the post and link them relatively: `![Monitor on a NAS](./monitor.jpg)`. Screenshots as JPG or PNG under 500 KB each, charts as SVG. No personal data, real host names or IP addresses in screenshots, and give every picture a description in the brackets.
-4. Open the pull request. The check builds the whole site with your post, so a mistake in the header or a broken picture shows up there.
+3. Put pictures next to the post and link them relatively: `![Monitor on a NAS](./monitor.jpg)`. Screenshots as JPG or PNG under 500 KB each, charts as SVG. No personal data, real host names or IP addresses in screenshots, and give every picture a description in the brackets. An SVG must be a plain picture: no scripts, event handlers, embedded HTML or links to other sites.
+4. Write plain Markdown. Raw HTML (any `<tag>`) is not allowed, and links go to `https://`, `mailto:`, a path or an anchor. The site shares its address with the account pages, so anything that could run is refused; the check names the line.
+5. Open the pull request. The check builds the whole site with your post, so a mistake in the header or a broken picture shows up there.
 
 Every post starts with a header:
 

@@ -41,6 +41,9 @@ jobs:
         working-directory: web
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # A post with raw HTML, a javascript: link or a scripted SVG fails
+          # here, with its file and line (davish-web src/lib/blog-safe.mjs).
+          BLOG_STRICT: '1'
         run: |
           npm ci
           npm run build
