@@ -10,7 +10,7 @@ Anyone can write one. There is no contributor agreement to sign. Posts are publi
 
 ### In an issue, the easy way
 
-Open an issue with the **Write a post** form and write in GitHub's editor: drag pictures in as you would in any issue. When a maintainer has read it, they label it `publish`; the post and its pictures become a pull request, and merging it publishes the post. To change the post later, edit the issue and ask for it to be labelled again: that opens another pull request. The rules below apply all the same.
+Open an issue with the **Write a post** form and write in GitHub's editor: drag pictures in as you would in any issue. A cover is optional: drag one wide picture (about 1200 × 630) into the Cover field; it shows above the post, beside it in the list of posts, and when the post is shared. When a maintainer has read it, they label it `publish`; the post and its pictures become a pull request, and merging it publishes the post. To change the post later, edit the issue and ask for it to be labelled again: that opens another pull request. The rules below apply all the same.
 
 If your Davish account is linked to the same GitHub account, and your public profile links to it, the post is listed on your profile at `davish.app/u/<you>`.
 
