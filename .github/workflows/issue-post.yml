@@ -1,0 +1,93 @@
+name: issue to post
+
+# A post written in an issue (the "Write a post" form) becomes a pull request
+# once a maintainer labels the issue "publish": the post and its pictures go
+# into posts/<slug>/, and the merge publishes it as any other post. Labelling
+# again after the author edits the issue updates that pull request, or opens
+# a new one if the post was merged already.
+#
+# Needs, in the repo's settings: Actions > General > "Allow GitHub Actions to
+# create and approve pull requests", and a "publish" label.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  # A pull request opened with this workflow's token starts no workflow, so
+  # the check is started on its branch by hand.
+  actions: write
+
+concurrency:
+  group: issue-post-${{ github.event.issue.number }}
+
+jobs:
+  post:
+    if: github.event.label.name == 'publish' && !github.event.issue.pull_request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - name: Only a maintainer's label counts
+        env:
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)
+          case "$perm" in
+            admin|maintain|write) ;;
+            *) echo "::error::$SENDER cannot publish ($perm)"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+
+      - name: Write the post from the issue
+        id: post
+        run: node .github/scripts/issue-to-post.mjs
+
+      - name: Open or update the pull request
+        env:
+          SLUG: ${{ steps.post.outputs.slug }}
+          POST_LANG: ${{ steps.post.outputs.lang }}
+        run: |
+          branch="post/issue-$N"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add posts
+          if git diff --cached --quiet; then
+            gh issue comment "$N" --body "Nothing to change: \`posts/$SLUG/$POST_LANG.md\` on main is already this issue."
+            exit 0
+          fi
+          git commit -q -m "post: $SLUG ($POST_LANG)" -m "From #$N."
+          git push -q --force origin "$branch"
+          pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // ""')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --head "$branch" --base main \
+              --title "post: $SLUG ($POST_LANG)" \
+              --body "The post written in #$N, with its pictures. Edit the issue and label it \`publish\` again to update this pull request.
+
+          Closes #$N")
+          fi
+          gh workflow run check.yml --ref "$branch"
+          gh issue comment "$N" --body "Turned into a pull request: $pr. It is published once it is merged."
+
+      - name: Say what to fix
+        if: failure()
+        run: |
+          f="$RUNNER_TEMP/error.md"
+          [ -s "$f" ] || echo "This issue could not be turned into a post; a maintainer will look at the workflow run." > "$f"
+          gh issue comment "$N" --body-file "$f"
+
+      - name: Take the label off, so labelling again runs again
+        if: always()
+        run: gh issue edit "$N" --remove-label publish || true
