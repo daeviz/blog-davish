@@ -3,6 +3,7 @@ title: Davish est-il léger ? Nous l’avons mesuré
 description: Taille du téléchargement, temps de démarrage, mémoire et fréquence d’images de Davish 1.15, mesurés en vrai SSH avec jusqu’à douze applications ouvertes.
 date: 2026-12-02
 author: Dang Tran
+github: 89396036
 draft: false
 ---
 

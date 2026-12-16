@@ -3,6 +3,7 @@ title: How light is Davish? We measured it
 description: Download size, start time, memory and frame rate of Davish 1.15, measured over real SSH with up to twelve apps open.
 date: 2026-12-02
 author: Dang Tran
+github: 89396036
 draft: false
 ---
 
