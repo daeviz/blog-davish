@@ -20,7 +20,7 @@ Nói rõ trước:
 - **Không cần tài khoản để dùng Davish.** Không đăng nhập thì không có gì thay đổi: app không gửi một request nào tới máy chủ đồng bộ, không đọc gì trong keychain cho việc đồng bộ.
 - **Tài khoản chỉ để giữ các máy giống nhau.** Nó không mở khóa tính năng nào, không phải điều kiện để kết nối server.
 - **Có công tắc để tắt hẳn** mọi tính năng tài khoản trong app.
-- Muốn mang cấu hình sang máy khác mà không dùng tài khoản thì vẫn có **Tệp → Xuất cấu hình ra file mã hóa…** (file `.davish`), như trước.
+- Muốn mang cấu hình sang máy khác mà không dùng tài khoản thì vẫn có **File → Xuất cấu hình ra file mã hóa…** (file `.davish`), như trước.
 
 ![Trang đăng nhập davish.app, ghi rõ tài khoản là tùy chọn](./sign-in.jpg)
 
