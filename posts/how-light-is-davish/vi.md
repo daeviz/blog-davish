@@ -3,7 +3,7 @@ title: Davish nhẹ cỡ nào? Mình đã đo thử
 description: Dung lượng tải về, thời gian mở, RAM và tốc độ khung hình của Davish 1.15, đo qua SSH thật với tối đa mười hai app cùng mở.
 date: 2026-12-02
 author: Dang Tran
-github: 89396036
+github: 87340193
 draft: false
 ---
 
