@@ -6,7 +6,15 @@ This repo holds the writing only. The site in the Davish repo renders it with th
 
 ## Write a post
 
-Anyone can propose one: open a pull request. There is no contributor agreement to sign. Posts are published under [CC BY 4.0](LICENSE.md), with your name on them.
+Anyone can write one. There is no contributor agreement to sign. Posts are published under [CC BY 4.0](LICENSE.md), with your name on them.
+
+### In an issue, the easy way
+
+Open an issue with the **Write a post** form and write in GitHub's editor: drag pictures in as you would in any issue. When a maintainer has read it, they label it `publish`; the post and its pictures become a pull request, and merging it publishes the post. To change the post later, edit the issue and ask for it to be labelled again: that opens another pull request. The rules below apply all the same.
+
+If your Davish account is linked to the same GitHub account, and your public profile links to it, the post is listed on your profile at `davish.app/u/<you>`.
+
+### As a pull request
 
 1. Pick a short slug in lowercase with dashes, for example `ssh-agent-on-windows`. It becomes the address: `davish.app/blog/ssh-agent-on-windows/`.
 2. Create `posts/<slug>/en.md` for English, and any of `vi.md` (Vietnamese), `zh.md` (Chinese), `ko.md` (Korean) and `fr.md` (French). The languages of one post share the slug and link to each other; a language a post is not written in shows its English version.
@@ -22,6 +30,7 @@ title: How light is Davish? We measured it
 description: One sentence for the list of posts and for search results.
 date: 2026-12-02
 author: Your Name
+github: 1234567      # your numeric GitHub id (api.github.com/users/<you>, "id"); the check holds it to you
 draft: true      # optional: merged but not published until set to false
 cover: ./cover.jpg      # optional
 coverAlt: What the cover shows   # with cover

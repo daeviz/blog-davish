@@ -1,0 +1,61 @@
+name: Write a post
+description: Write a post for davish.app/blog in GitHub's editor, pictures included. Once a maintainer reads it, it becomes a pull request.
+title: "Post: "
+labels: [post]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the post below, and drag pictures into the editor: they are copied into the post when it is published. Posts are published under [CC BY 4.0](https://github.com/daeviz/blog-davish/blob/main/LICENSE.md), with your name on them.
+
+        Plain Markdown only: headings from `##`, lists, tables, code blocks, quotes. Give every picture a description, keep screenshots under 1 MB (PNG, JPG, GIF or WebP), and leave out personal data, real host names and IP addresses.
+
+        One issue is one post in one language. To translate a post, open another issue with the same address.
+  - type: input
+    id: slug
+    attributes:
+      label: Address
+      description: Lowercase letters, digits and dashes. It becomes davish.app/blog/<address>/.
+      placeholder: ssh-agent-on-windows
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options:
+        - English (en)
+        - Tiếng Việt (vi)
+        - 中文 (zh)
+        - 한국어 (ko)
+        - Français (fr)
+        - العربية (ar)
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Up to 120 characters.
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Summary
+      description: One sentence for the list of posts and for search results, up to 300 characters.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name
+      description: As it shows on the post. Left empty, your GitHub name.
+  - type: textarea
+    id: post
+    attributes:
+      label: Post
+      description: The post itself. Drag pictures in here.
+    validations:
+      required: true

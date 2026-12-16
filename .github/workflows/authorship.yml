@@ -1,0 +1,38 @@
+name: authorship
+
+# Who may put whose GitHub id on a post (.github/scripts/authorship.mjs).
+#
+# pull_request_target, so the rule and this file are main's, not the pull
+# request's own. Nothing from the pull request is run: its posts are only
+# read with git show.
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  authorship:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the pull request's commits, without checking them out
+        env:
+          N: ${{ github.event.pull_request.number }}
+        run: git fetch -q --no-tags origin "refs/pull/$N/head"
+
+      - name: Posts are by whoever opened the pull request
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: node .github/scripts/authorship.mjs
