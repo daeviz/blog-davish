@@ -65,7 +65,7 @@ async function convert(issue) {
   // The pictures of an earlier version of this language go; the issue has them all.
   mkdirSync(dir, { recursive: true })
   for (const name of readdirSync(dir)) {
-    if (new RegExp(`^${lang}-\\d+\\.(png|jpg|gif|webp)$`).test(name)) rmSync(join(dir, name))
+    if (new RegExp(`^${lang}-(\\d+|cover)\\.(png|jpg|gif|webp)$`).test(name)) rmSync(join(dir, name))
   }
   let n = 0
   const pictures = []
@@ -90,6 +90,20 @@ async function convert(issue) {
     body = body.replace(whole, () => `![${text}](./${name})`)
   }
 
+  // The cover: the first picture dragged into its field.
+  let cover = ''
+  let coverAlt = oneLine(f['Cover description'])
+  const coverField = (f.Cover ?? '').replace(/<img\b[^>]*>/gi, (tag) => `![](${/\bsrc\s*=\s*"([^"]*)"/i.exec(tag)?.[1] ?? ''})`)
+  const pic = /!\[([^\]]*)\]\(\s*<?(https?:\/\/[^\s)>]+)>?\s*\)/.exec(coverField)
+  if (coverField && !pic) throw new Problem('The cover field takes one picture, dragged in.')
+  if (pic) {
+    if (!ATTACHMENT.test(pic[2])) throw new Problem('The cover must be dragged into the issue, not linked from elsewhere.')
+    const { bytes, ext } = await download(pic[2])
+    cover = `${lang}-cover.${ext}`
+    writeFileSync(join(dir, cover), bytes)
+    if (!coverAlt && pic[1].trim() !== 'Image') coverAlt = oneLine(pic[1].replace(/[[\]]/g, ''))
+  }
+
   if (body.includes('user-attachments/')) {
     throw new Problem('An attachment is linked in a way this cannot copy. Put each picture on its own as `![description](…)`, as the editor does when you drag it in.')
   }
@@ -104,6 +118,7 @@ async function convert(issue) {
     `author: ${JSON.stringify(author)}`,
     `github: ${issue.user.id}`,
     'draft: false',
+    ...(cover ? [`cover: ./${cover}`, `coverAlt: ${JSON.stringify(coverAlt)}`] : []),
     '---',
   ].join('\n')
   writeFileSync(file, `${head}\n\n${body}\n`)
@@ -113,17 +128,29 @@ async function convert(issue) {
 /** The answers of an issue form: "### Label" then the answer, in order. */
 function fields(body) {
   const out = {}
-  const labels = ['Address', 'Language', 'Title', 'Summary', 'Your name', 'Post']
+  // In the form's order. The cover came later: an older issue has none.
+  const labels = ['Address', 'Language', 'Title', 'Summary', 'Your name', 'Cover', 'Cover description', 'Post']
+  const optional = new Set(['Cover', 'Cover description'])
   const text = body.replace(/\r\n?/g, '\n')
   // The post is the last field: everything after its heading is the post,
-  // its own "###" headings included.
-  const at = labels.map((l) => text.indexOf(`### ${l}\n`))
-  if (at.some((i) => i < 0)) throw new Problem('This issue is not from the "Write a post" form; open the post with that form.')
-  for (let i = 0; i < labels.length; i++) {
-    const start = at[i] + labels[i].length + 5
-    const end = i + 1 < labels.length ? at[i + 1] : text.length
-    const v = text.slice(start, end).trim()
-    out[labels[i]] = v === '_No response_' ? '' : v
+  // its own "###" headings included. The first match of each heading, in
+  // order, so a heading inside the post is never taken for a field.
+  let from = 0
+  const found = []
+  for (const l of labels) {
+    const i = text.indexOf(`### ${l}\n`, from)
+    if (i < 0) {
+      if (optional.has(l)) continue
+      throw new Problem('This issue is not from the "Write a post" form; open the post with that form.')
+    }
+    found.push([l, i])
+    from = i + l.length + 5
+  }
+  for (let k = 0; k < found.length; k++) {
+    const [l, i] = found[k]
+    const end = k + 1 < found.length ? found[k + 1][1] : text.length
+    const v = text.slice(i + l.length + 5, end).trim()
+    out[l] = v === '_No response_' ? '' : v
   }
   return out
 }

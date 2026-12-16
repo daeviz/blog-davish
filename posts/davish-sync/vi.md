@@ -5,6 +5,8 @@ date: 2026-12-16
 author: "Dang Tran"
 github: 87340193
 draft: false
+cover: ./cover.jpg
+coverAlt: "Hai máy tính nối với nhau qua một ổ khóa: đồng bộ giữa các máy, mã hóa đầu cuối"
 ---
 
 Davish từ đầu đã là app **local-first**: mọi server, cài đặt và lệnh đã lưu nằm trên máy của bạn, và app chạy đầy đủ mà không cần tài khoản nào. Điều đó không đổi.

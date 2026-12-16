@@ -53,6 +53,16 @@ body:
       label: Your name
       description: As it shows on the post. Left empty, your GitHub name.
   - type: textarea
+    id: cover
+    attributes:
+      label: Cover
+      description: Optional. Drag one picture in here, wide (about 1200 × 630) works best. It shows above the post, in the list of posts and when the post is shared.
+  - type: input
+    id: cover-alt
+    attributes:
+      label: Cover description
+      description: What the cover shows, for people who cannot see it.
+  - type: textarea
     id: post
     attributes:
       label: Post
