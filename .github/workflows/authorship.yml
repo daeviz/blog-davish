@@ -2,11 +2,13 @@ name: authorship
 
 # Who may put whose GitHub id on a post (.github/scripts/authorship.mjs).
 #
-# pull_request_target, so the rule and this file are main's, not the pull
-# request's own. Nothing from the pull request is run: its posts are only
-# read with git show.
+# The rule is main's script, not the pull request's copy: the pull request
+# is fetched but never checked out or run, its posts only read with git show.
+# (pull_request_target, which would also keep this file main's, is off by
+# default on public repos; a change to this file shows in the pull request's
+# diff, and a first-time contributor's runs wait for a maintainer anyway.)
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   contents: read
