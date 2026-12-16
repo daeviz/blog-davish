@@ -3,6 +3,7 @@ title: Davish 有多轻？我们实测了一下
 description: Davish 1.15 的下载体积、启动时间、内存占用和帧率，通过真实 SSH 测量，最多同时打开十二个应用。
 date: 2026-12-02
 author: Dang Tran
+github: 89396036
 draft: false
 ---
 

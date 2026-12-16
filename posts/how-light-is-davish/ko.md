@@ -3,6 +3,7 @@ title: Davish는 얼마나 가벼울까? 직접 측정했습니다
 description: Davish 1.15의 다운로드 크기, 시작 시간, 메모리, 프레임 속도를 실제 SSH 환경에서 최대 열두 개의 앱을 열고 측정했습니다.
 date: 2026-12-02
 author: Dang Tran
+github: 89396036
 draft: false
 ---
 
