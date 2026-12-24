@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="760" height="320" rx="14" fill="#ffffff"/>
+<text x="24" y="34" font-size="16" font-weight="600" fill="#1f2430">에이전트는 열려 있는 Davish를 통해 서버를 읽습니다</text>
+<g stroke="#6b7280" stroke-width="2" fill="none"><path d="M204 170H282M276 164l7 6-7 6"/><path d="M470 160L556 101M547 101h10l-4 9"/><path d="M470 176H556M550 170l7 6-7 6"/><path d="M470 192L556 251" stroke-dasharray="4 5"/></g>
+<rect x="24" y="130" width="180" height="80" rx="12" fill="#f3f6fc"/><text x="114" y="166" font-size="16" font-weight="600" fill="#1f2430" text-anchor="middle">AI 에이전트</text><text x="114" y="187" font-size="12.5" fill="#1f2430" text-anchor="middle">Claude Code, Codex…</text>
+<rect x="286" y="120" width="184" height="100" rx="12" fill="#1767e0"/><text x="378" y="166" font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">Davish</text><text x="378" y="187" font-size="12.5" fill="#ffffff" text-anchor="middle">도구 11개, 읽기 전용</text>
+<rect x="560" y="66" width="176" height="62" rx="12" fill="#f3f6fc"/><text x="648" y="93" font-size="16" font-weight="600" fill="#1f2430" text-anchor="middle">davi-server</text><text x="648" y="114" font-size="12.5" fill="#1f2430" text-anchor="middle">선택함</text>
+<rect x="560" y="146" width="176" height="62" rx="12" fill="#f3f6fc"/><text x="648" y="173" font-size="16" font-weight="600" fill="#1f2430" text-anchor="middle">davish-api</text><text x="648" y="194" font-size="12.5" fill="#1f2430" text-anchor="middle">선택함</text>
+<rect x="560" y="226" width="176" height="62" rx="12" fill="#eceef2"/><text x="648" y="253" font-size="16" font-weight="600" fill="#6b7280" text-anchor="middle">NAS</text><text x="648" y="274" font-size="12.5" fill="#6b7280" text-anchor="middle">선택 안 함</text>
+<text x="243" y="156" font-size="13" fill="#6b7280" text-anchor="middle">MCP</text><text x="378" y="246" font-size="12.5" fill="#6b7280" text-anchor="middle">모든 명령이 기록됨</text>
+</svg>
