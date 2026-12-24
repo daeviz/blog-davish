@@ -54,7 +54,7 @@ Hai chỗ tôi vấp phải:
 
 ## Buổi dọn ổ đĩa
 
-Nói rõ trước: vì vừa thêm xong và chưa mở phiên mới, buổi đó agent **chưa dùng tool MCP của Davish**, mà chạy lệnh qua SSH có sẵn trên máy tôi. Phần dưới sẽ so xem MCP thay được bước nào.
+Buổi này agent dùng tool chạy lệnh có sẵn của Claude Code, qua SSH, để tìm và dọn. MCP của Davish thì chỉ để xem, phần dưới sẽ so nó làm được bước nào.
 
 ![Tóm tắt cuộc trò chuyện: hỏi ổ đĩa, nghi ngờ kết quả, tìm ra cache bị kẹt, dọn xong còn 75%](./chat.jpg)
 
