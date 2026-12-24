@@ -54,7 +54,7 @@ Deux choses m’ont piégé :
 
 ## Le nettoyage du disque
 
-Soyons clairs d’abord : je venais de l’ajouter et n’avais pas ouvert de nouvelle session, donc l’agent **n’utilisait pas encore les outils MCP de Davish**. Il a exécuté des commandes par l’accès SSH déjà présent sur mon ordinateur. Plus bas, je compare les étapes que MCP peut couvrir.
+Pour cette séance, l’agent s’est servi de l’outil de commandes intégré à Claude Code, par SSH, pour chercher et nettoyer. Le MCP de Davish sert seulement à consulter ; plus bas, je compare les étapes qu’il peut couvrir.
 
 ![La conversation en bref : question sur le disque, doute sur la réponse, cache bloqué trouvé, 75 % après le nettoyage](./chat-fr.jpg)
 

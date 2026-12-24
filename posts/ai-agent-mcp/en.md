@@ -54,7 +54,7 @@ Two things that caught me out:
 
 ## Cleaning up the disk
 
-To be clear first: I had only just added it and had not opened a new session, so the agent **was not using Davish's MCP tools yet**. It ran commands over the SSH access already on my computer. Further down I compare which of its steps MCP can cover.
+For this session the agent used Claude Code's own command tool, over SSH, to look around and clean up. Davish's MCP is for looking only; further down I compare which steps it can cover.
 
 ![The conversation in short: asking about the disk, doubting the answer, finding the stuck cache, down to 75% after the cleanup](./chat-en.jpg)
 
