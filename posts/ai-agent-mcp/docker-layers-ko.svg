@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect width="760" height="210" rx="14" fill="#ffffff"/>
+<text x="24" y="34" font-size="16" font-weight="600" fill="#1f2430">Docker 레이어 폴더(overlay2)의 21.6 GB</text>
+<rect x="24.0" y="60" width="395.9" height="56" rx="6" fill="#1767e0"/>
+<rect x="422.9" y="60" width="277.2" height="56" rx="6" fill="#e0483e"/>
+<rect x="703.0" y="60" width="30.0" height="56" rx="6" fill="#8aa0c4"/>
+<rect x="24" y="142" width="14" height="14" rx="4" fill="#1767e0"/><text x="46" y="154" font-size="14" fill="#1f2430">이미지</text><text x="46" y="178" font-size="18" font-weight="600" fill="#1f2430">12.1 GB</text>
+<rect x="264" y="142" width="14" height="14" rx="4" fill="#e0483e"/><text x="286" y="154" font-size="14" fill="#1f2430">묶인 빌드 캐시</text><text x="286" y="178" font-size="18" font-weight="600" fill="#1f2430">8.5 GB</text>
+<rect x="504" y="142" width="14" height="14" rx="4" fill="#8aa0c4"/><text x="526" y="154" font-size="14" fill="#1f2430">컨테이너</text><text x="526" y="178" font-size="18" font-weight="600" fill="#1f2430">1.0 GB</text>
+</svg>
