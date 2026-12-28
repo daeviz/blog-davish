@@ -7,7 +7,7 @@ github: 87340193
 draft: true
 ---
 
-Từ bản 1.19, Davish chạy trên Android và iPhone: cùng app với bản desktop, sắp xếp lại cho màn hình nhỏ. Chuyển server sang chỉ cần một mã QR (**Tất cả server → Gửi sang điện thoại**). Nhưng mã đó cố ý không mang mật khẩu hay khóa nào, nên trên điện thoại mới, việc đầu tiên bạn vướng là: *điện thoại này đăng nhập bằng gì?*
+Từ bản 1.19, Davish chạy trên Android và iOS: cùng app với bản desktop, sắp xếp lại cho màn hình nhỏ. Chuyển server sang chỉ cần một mã QR (**Tất cả server → Gửi sang điện thoại**). Nhưng mã đó cố ý không mang mật khẩu hay khóa nào, nên trên điện thoại mới, việc đầu tiên bạn vướng là: *điện thoại này đăng nhập bằng gì?*
 
 Trước giờ có hai cách: tạo khóa trên điện thoại rồi đưa lên từng server, hoặc tự chép file khóa sang. Cả hai đều chạy được, nhưng chẳng ai muốn làm việc đó trên điện thoại, và lần chạy đầu tiên trên iPhone thật cho thấy đúng như vậy. Nên giờ có thêm cách thứ ba.
 

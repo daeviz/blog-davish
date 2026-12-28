@@ -1,6 +1,6 @@
 ---
-title: "Davish is on your phone: Android and iPhone"
-description: "Since 1.19, Davish runs on Android and iPhone. How to install it, bring your servers over from the computer with a QR code, and give the phone an SSH key to log in with."
+title: "Davish is on your phone: Android and iOS"
+description: "Since 1.19, Davish runs on Android and iOS. How to install it, bring your servers over from the computer with a QR code, and give the phone an SSH key to log in with."
 date: 2026-12-28
 author: "Dang Tran"
 github: 87340193
@@ -9,7 +9,7 @@ cover: ./cover-en.jpg
 coverAlt: "Davish on a phone: the welcome screen, scanning the computer's QR code, and a server's home screen"
 ---
 
-Since version 1.19, Davish has an app for **Android and iPhone**. It has the apps you know from the desktop (Terminal, Files, Monitor, Docker, logs, Database and more), laid out for a small screen. It still needs only SSH, and still installs nothing on the server.
+Since version 1.19, Davish has an app for **Android and iOS**. It has the apps you know from the desktop (Terminal, Files, Monitor, Docker, logs, Database and more), laid out for a small screen. It still needs only SSH, and still installs nothing on the server.
 
 This is a preview. This post goes from installing the app to logging in to a server with the phone's own key.
 
@@ -31,13 +31,13 @@ To check that the file is the project's, run `apksigner verify --print-certs` on
 9fe61a364198d7d2fe7898475c25462d33450f3019b7c725e55cfca2a6d363b3
 ```
 
-### iPhone
+### iOS
 
-**Please wait for the next version after 1.19.0.** On a real iPhone, 1.19.0 opens to a black screen; that is fixed and comes with the next version.
+**Use version 1.19.1 or later.** On a real iPhone, 1.19.0 opens to a black screen; 1.19.1 fixes that.
 
-Once it is out, you need iOS 16 or later. Davish is not on the App Store yet, so you sign the app yourself with an Apple ID:
+You need iOS 16 or later. Davish is not on the App Store yet, so you sign the app yourself with an Apple ID:
 
-1. On a computer, download `Davish-…-ios-unsigned.ipa` of a version newer than 1.19.0 from the [releases page](https://github.com/2hjaito/davish/releases/latest) and install [Sideloadly](https://sideloadly.io/).
+1. On a computer, download `Davish-…-ios-unsigned.ipa` (1.19.1 or later) from the [releases page](https://github.com/2hjaito/davish/releases/latest) and install [Sideloadly](https://sideloadly.io/).
 2. Plug in the iPhone, drop the IPA into Sideloadly, type an Apple ID and press **Start**. A second Apple ID made for this is a good idea.
 3. On the iPhone, open **Settings → General → VPN & Device Management** and trust that Apple ID. If iOS asks for **Developer Mode**, turn it on in **Settings → Privacy & Security**.
 

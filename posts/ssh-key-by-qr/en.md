@@ -7,7 +7,7 @@ github: 87340193
 draft: true
 ---
 
-Davish runs on Android and iPhone since 1.19: the same app as on the desktop, laid out for a small screen. Moving your servers over is one QR code (**All servers → Send to phone**). But that code deliberately carries no password and no key, so on a new phone the first thing you hit is: *how does this phone log in?*
+Davish runs on Android and iOS since 1.19: the same app as on the desktop, laid out for a small screen. Moving your servers over is one QR code (**All servers → Send to phone**). But that code deliberately carries no password and no key, so on a new phone the first thing you hit is: *how does this phone log in?*
 
 Until now the answer was to make a key on the phone and put it on every server, or to copy a key file over by hand. Both work. Neither is what you want to do on a phone, and the first real iPhone run showed exactly that. So there is now a third way.
 
