@@ -33,9 +33,11 @@ Muốn chắc file là của dự án, chạy `apksigner verify --print-certs` v
 
 ### iPhone
 
-Cần iOS 16 trở lên. Davish chưa có trên App Store, nên bạn phải tự ký app bằng một Apple ID:
+**Hãy chờ bản tiếp theo sau 1.19.0.** Bản 1.19.0 mở lên chỉ có màn hình đen trên iPhone thật; lỗi đã được sửa và sẽ có trong bản tới.
 
-1. Trên máy tính, tải [file IPA của bản 1.19.0](https://github.com/2hjaito/davish/releases/download/v1.19.0/Davish-v1.19.0-ios-unsigned.ipa) và cài [Sideloadly](https://sideloadly.io/).
+Khi bản đó ra, bạn cần iOS 16 trở lên. Davish chưa có trên App Store, nên bạn phải tự ký app bằng một Apple ID:
+
+1. Trên máy tính, tải file `Davish-…-ios-unsigned.ipa` của một bản mới hơn 1.19.0 từ [trang phát hành](https://github.com/2hjaito/davish/releases/latest) và cài [Sideloadly](https://sideloadly.io/).
 2. Cắm iPhone, kéo file IPA vào Sideloadly, nhập Apple ID rồi bấm **Start**. Nên dùng một Apple ID phụ.
 3. Trên iPhone, vào **Cài đặt → Cài đặt chung → Quản lý VPN & thiết bị** và tin cậy Apple ID đó. Nếu iOS đòi **Chế độ nhà phát triển**, bật nó trong **Cài đặt → Quyền riêng tư & Bảo mật**.
 
