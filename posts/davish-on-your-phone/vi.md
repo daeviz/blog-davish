@@ -1,6 +1,6 @@
 ---
-title: "Davish đã có trên điện thoại: Android và iPhone"
-description: "Từ bản 1.19, Davish chạy trên Android và iPhone. Bài này chỉ cách cài, chuyển danh sách server từ máy tính sang bằng mã QR, rồi cho điện thoại một khóa SSH để đăng nhập."
+title: "Davish đã có trên điện thoại: Android và iOS"
+description: "Từ bản 1.19, Davish chạy trên Android và iOS. Bài này chỉ cách cài, chuyển danh sách server từ máy tính sang bằng mã QR, rồi cho điện thoại một khóa SSH để đăng nhập."
 date: 2026-12-28
 author: "Dang Tran"
 github: 87340193
@@ -9,7 +9,7 @@ cover: ./cover.jpg
 coverAlt: "Davish trên điện thoại: màn hình chào, quét mã QR từ máy tính, và màn hình chính của một server"
 ---
 
-Từ bản 1.19, Davish có thêm app cho **Android và iPhone**. Vẫn là những app bạn quen trên máy tính (Terminal, Files, Monitor, Docker, log, Database…), sắp xếp lại cho màn hình nhỏ. Vẫn chỉ cần SSH, và vẫn không cài gì lên server.
+Từ bản 1.19, Davish có thêm app cho **Android và iOS**. Vẫn là những app bạn quen trên máy tính (Terminal, Files, Monitor, Docker, log, Database…), sắp xếp lại cho màn hình nhỏ. Vẫn chỉ cần SSH, và vẫn không cài gì lên server.
 
 Đây là bản xem trước. Bài này đi từ lúc cài app tới lúc điện thoại đăng nhập được server bằng khóa của riêng nó.
 
@@ -31,13 +31,13 @@ Muốn chắc file là của dự án, chạy `apksigner verify --print-certs` v
 9fe61a364198d7d2fe7898475c25462d33450f3019b7c725e55cfca2a6d363b3
 ```
 
-### iPhone
+### iOS
 
-**Hãy chờ bản tiếp theo sau 1.19.0.** Bản 1.19.0 mở lên chỉ có màn hình đen trên iPhone thật; lỗi đã được sửa và sẽ có trong bản tới.
+**Hãy dùng bản 1.19.1 trở lên.** Bản 1.19.0 mở lên chỉ có màn hình đen trên iPhone thật; bản 1.19.1 đã sửa lỗi này.
 
-Khi bản đó ra, bạn cần iOS 16 trở lên. Davish chưa có trên App Store, nên bạn phải tự ký app bằng một Apple ID:
+Bạn cần iOS 16 trở lên. Davish chưa có trên App Store, nên bạn phải tự ký app bằng một Apple ID:
 
-1. Trên máy tính, tải file `Davish-…-ios-unsigned.ipa` của một bản mới hơn 1.19.0 từ [trang phát hành](https://github.com/2hjaito/davish/releases/latest) và cài [Sideloadly](https://sideloadly.io/).
+1. Trên máy tính, tải file `Davish-…-ios-unsigned.ipa` (bản 1.19.1 trở lên) từ [trang phát hành](https://github.com/2hjaito/davish/releases/latest) và cài [Sideloadly](https://sideloadly.io/).
 2. Cắm iPhone, kéo file IPA vào Sideloadly, nhập Apple ID rồi bấm **Start**. Nên dùng một Apple ID phụ.
 3. Trên iPhone, vào **Cài đặt → Cài đặt chung → Quản lý VPN & thiết bị** và tin cậy Apple ID đó. Nếu iOS đòi **Chế độ nhà phát triển**, bật nó trong **Cài đặt → Quyền riêng tư & Bảo mật**.
 
