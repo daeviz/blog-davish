@@ -33,9 +33,11 @@ To check that the file is the project's, run `apksigner verify --print-certs` on
 
 ### iPhone
 
-You need iOS 16 or later. Davish is not on the App Store yet, so you sign the app yourself with an Apple ID:
+**Please wait for the next version after 1.19.0.** On a real iPhone, 1.19.0 opens to a black screen; that is fixed and comes with the next version.
 
-1. On a computer, download the [IPA for 1.19.0](https://github.com/2hjaito/davish/releases/download/v1.19.0/Davish-v1.19.0-ios-unsigned.ipa) and install [Sideloadly](https://sideloadly.io/).
+Once it is out, you need iOS 16 or later. Davish is not on the App Store yet, so you sign the app yourself with an Apple ID:
+
+1. On a computer, download `Davish-…-ios-unsigned.ipa` of a version newer than 1.19.0 from the [releases page](https://github.com/2hjaito/davish/releases/latest) and install [Sideloadly](https://sideloadly.io/).
 2. Plug in the iPhone, drop the IPA into Sideloadly, type an Apple ID and press **Start**. A second Apple ID made for this is a good idea.
 3. On the iPhone, open **Settings → General → VPN & Device Management** and trust that Apple ID. If iOS asks for **Developer Mode**, turn it on in **Settings → Privacy & Security**.
 
