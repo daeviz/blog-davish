@@ -1,10 +1,10 @@
 ---
 title: "An SSH key from your computer to your phone, with a QR code and six digits"
 description: "Davish on the phone needs a key before it can log in. Now you can send one from the computer: scan a code, type the phone's six digits on the computer, done. Here is how it makes sure the key reaches your phone and nobody else's."
-date: 2026-12-27
+date: 2026-12-29
 author: "Dang Tran"
 github: 87340193
-draft: true
+draft: false
 ---
 
 Davish runs on Android and iOS since 1.19: the same app as on the desktop, laid out for a small screen. Moving your servers over is one QR code (**All servers → Send to phone**). But that code deliberately carries no password and no key, so on a new phone the first thing you hit is: *how does this phone log in?*
