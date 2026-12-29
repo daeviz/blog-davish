@@ -41,4 +41,4 @@ Không, và app nói rõ điều đó. Khóa tạo ngay trên điện thoại th
 
 ## Ở đâu
 
-Từ bản tới, trong Khóa SSH ở cả hai phía. Hướng dẫn từng bước có ảnh ở trang docs: [Kết nối từ điện thoại](https://davish.app/vi/docs/start/phone/). Thiết kế ghi trong ADR 0053 của repo Davish, code ở `internal/keyx`.
+Từ bản 1.20.0, trong Khóa SSH ở cả hai phía. Hướng dẫn từng bước có ảnh ở trang docs: [Kết nối từ điện thoại](https://davish.app/vi/docs/start/phone/). Thiết kế ghi trong ADR 0053 của repo Davish, code ở `internal/keyx`.
