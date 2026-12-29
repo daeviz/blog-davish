@@ -19,9 +19,9 @@ Từ bản 1.19, Davish có thêm app cho **Android và iOS**. Vẫn là những
 
 Cần Android 8 trở lên, máy 64-bit. Mở bài này trên điện thoại rồi bấm:
 
-**[Tải Davish 1.19.0 cho Android (APK, 42 MB)](https://github.com/2hjaito/davish/releases/download/v1.19.0/Davish-v1.19.0-android.apk)**
+**[Tải Davish 1.20.0 cho Android (APK, 43 MB)](https://github.com/2hjaito/davish/releases/download/v1.20.0/Davish-v1.20.0-android.apk)**
 
-Tải xong thì mở file. Android hỏi một lần để cho phép cài app từ trình duyệt. Davish chưa có trên Google Play; những bản sau, app tự báo và cài đè lên khi bạn đồng ý. Bản mới hơn 1.19.0, nếu có, nằm ở [trang phát hành](https://github.com/2hjaito/davish/releases/latest).
+Tải xong thì mở file. Android hỏi một lần để cho phép cài app từ trình duyệt. Davish chưa có trên Google Play; những bản sau, app tự báo và cài đè lên khi bạn đồng ý. Bản mới hơn 1.20.0, nếu có, nằm ở [trang phát hành](https://github.com/2hjaito/davish/releases/latest).
 
 **Dùng F-Droid?** Trên điện thoại đã cài [F-Droid](https://f-droid.org), bấm **[Thêm repo Davish](https://fdroid.link/#https://daeviz.github.io/fdroid-davish/repo?fingerprint=5670731583454E2C5FCC6BA112C8C4BA4F00680D8162C080A2ABCD3FEE8E64D8)** rồi tìm "Davish" để cài. Từ đó F-Droid báo khi có bản mới. Đây là repo riêng của Davish, không phải kho chính của F-Droid; APK trong đó giống hệt file ở trên, nên đã cài từ file thì vẫn cập nhật được qua F-Droid.
 
@@ -33,22 +33,24 @@ Muốn chắc file là của dự án, chạy `apksigner verify --print-certs` v
 
 ### iOS
 
-**Hãy dùng bản 1.19.1 trở lên.** Bản 1.19.0 mở lên chỉ có màn hình đen trên iPhone thật; bản 1.19.1 đã sửa lỗi này.
-
 Bạn cần iOS 16 trở lên. Davish chưa có trên App Store, nên bạn phải tự ký app bằng một Apple ID:
 
-1. Trên máy tính, tải file `Davish-…-ios-unsigned.ipa` (bản 1.19.1 trở lên) từ [trang phát hành](https://github.com/2hjaito/davish/releases/latest) và cài [Sideloadly](https://sideloadly.io/).
+1. Trên máy tính, tải [Davish 1.20.0 cho iOS (IPA, 12 MB)](https://github.com/2hjaito/davish/releases/download/v1.20.0/Davish-v1.20.0-ios-unsigned.ipa) và cài [Sideloadly](https://sideloadly.io/).
 2. Cắm iPhone, kéo file IPA vào Sideloadly, nhập Apple ID rồi bấm **Start**. Nên dùng một Apple ID phụ.
 3. Trên iPhone, vào **Cài đặt → Cài đặt chung → Quản lý VPN & thiết bị** và tin cậy Apple ID đó. Nếu iOS đòi **Chế độ nhà phát triển**, bật nó trong **Cài đặt → Quyền riêng tư & Bảo mật**.
 
 Với Apple ID miễn phí, chữ ký có hạn 7 ngày. Hết hạn thì bấm Start lần nữa với cùng file; server và khóa trong app vẫn còn.
 
+Nếu iPhone của bạn đang cài bản 1.19.0, hãy thay bản mới: bản đó mở lên chỉ có màn hình đen. Từ 1.19.1 đã hết lỗi này.
+
 ## Chuyển server sang bằng mã QR
 
-Máy tính cũng cần Davish 1.19 trở lên.
+Máy tính cũng cần Davish 1.19 trở lên. Ảnh máy tính trong bài chụp trên bản 1.20.0.
 
-1. Trên máy tính, mở **Tất cả server** và chọn **Gửi sang điện thoại**. Một mã QR hiện ra.
+1. Trên máy tính, mở **Tất cả server** và chọn **Gửi sang điện thoại**, nút mũi tên hướng lên ở góc trên bên phải cửa sổ. Một mã QR hiện ra.
 2. Trên điện thoại, chọn **Quét từ máy tính** ở màn hình chào rồi đưa camera vào mã. Nếu đã có server trong app, mở **Tất cả server** và chạm biểu tượng máy ảnh.
+
+![Trên máy tính: cửa sổ Tất cả server, nút Gửi sang điện thoại nằm trong hàng nút ở góc trên bên phải](./1-desk-servers.jpg)
 
 ![Trên máy tính: mã QR chứa danh sách server](./1-desk-servers-qr.jpg)
 
@@ -80,13 +82,15 @@ Xong. Từ giờ điện thoại vào server bằng khóa của nó. Mất đi�
 2. Trên máy tính, kết nối server, mở **Khóa SSH → Đăng nhập server**, bấm **+** và dán vào.
 3. Trên điện thoại, chạm vào khóa và chọn **Dùng để đăng nhập server này**.
 
-## Sắp có: gửi khóa từ máy tính sang bằng mã QR
+## Gửi khóa từ máy tính sang bằng mã QR
 
-Nếu máy tính đã có khóa mà server nhận, **bản tiếp theo sau 1.19.0** cho bạn gửi thẳng khóa đó sang điện thoại:
+Nếu máy tính đã có khóa mà server nhận, bạn gửi thẳng được khóa đó sang điện thoại. Tính năng này mới có từ bản **1.20.0**, và cả máy tính lẫn điện thoại đều cần bản này:
 
 1. Trên máy tính, mở **Khóa SSH → Trên máy này**, chọn khóa rồi chọn **Gửi sang điện thoại**.
 2. Trên điện thoại, mở **Khóa SSH → Trên máy này**, chạm nút máy ảnh và quét mã. Điện thoại hiện 6 số.
 3. Gõ 6 số đó trên máy tính và bấm **Gửi khóa**.
+
+![Trên máy tính: chọn một khóa trong Khóa SSH, có nút Gửi sang điện thoại](./6-desk-key-pick.jpg)
 
 ![Điện thoại quét mã rồi hiện 6 số](./5-phone-key-receive.jpg)
 

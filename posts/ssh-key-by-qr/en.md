@@ -41,4 +41,4 @@ No, and the app says so. A key made on the phone itself never leaves it: only it
 
 ## Where to find it
 
-From the next version, in SSH keys on both sides. The step-by-step guide with pictures is in the docs: [Connect from your phone](https://davish.app/docs/start/phone/). The design is written up in ADR 0053 in the Davish repository, and the code is in `internal/keyx`.
+Since version 1.20.0, in SSH keys on both sides. The step-by-step guide with pictures is in the docs: [Connect from your phone](https://davish.app/docs/start/phone/). The design is written up in ADR 0053 in the Davish repository, and the code is in `internal/keyx`.
