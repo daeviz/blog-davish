@@ -1,10 +1,10 @@
 ---
 title: "Gửi khóa SSH từ máy tính sang điện thoại, bằng mã QR và 6 con số"
 description: "Davish trên điện thoại cần một khóa mới đăng nhập được. Giờ bạn gửi khóa từ máy tính sang: quét mã, gõ 6 số của điện thoại vào máy tính, xong. Bài này kể cách nó bảo đảm khóa tới đúng điện thoại của bạn, không phải của ai khác."
-date: 2026-12-27
+date: 2026-12-29
 author: "Dang Tran"
 github: 87340193
-draft: true
+draft: false
 ---
 
 Từ bản 1.19, Davish chạy trên Android và iOS: cùng app với bản desktop, sắp xếp lại cho màn hình nhỏ. Chuyển server sang chỉ cần một mã QR (**Tất cả server → Gửi sang điện thoại**). Nhưng mã đó cố ý không mang mật khẩu hay khóa nào, nên trên điện thoại mới, việc đầu tiên bạn vướng là: *điện thoại này đăng nhập bằng gì?*
