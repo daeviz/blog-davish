@@ -84,20 +84,45 @@ Xong. Từ giờ điện thoại vào server bằng khóa của nó. Mất đi�
 
 ## Gửi khóa từ máy tính sang bằng mã QR
 
-Nếu máy tính đã có khóa mà server nhận, bạn gửi thẳng được khóa đó sang điện thoại. Tính năng này mới có từ bản **1.20.0**, và cả máy tính lẫn điện thoại đều cần bản này:
+Nếu máy tính đã có khóa mà server nhận, bạn gửi thẳng được khóa đó sang điện thoại. Tính năng này mới có từ bản **1.20.0**, và cả máy tính lẫn điện thoại đều cần bản này. Không cần tài khoản davish.app.
 
-1. Trên máy tính, mở **Khóa SSH → Trên máy này**, chọn khóa rồi chọn **Gửi sang điện thoại**.
-2. Trên điện thoại, mở **Khóa SSH → Trên máy này**, chạm nút máy ảnh và quét mã. Điện thoại hiện 6 số.
-3. Gõ 6 số đó trên máy tính và bấm **Gửi khóa**.
+**Bước 1: chọn khóa trên máy tính.** Mở **Khóa SSH → Trên máy này**, chọn khóa rồi chọn **Gửi sang điện thoại**.
 
 ![Trên máy tính: chọn một khóa trong Khóa SSH, có nút Gửi sang điện thoại](./6-desk-key-pick.jpg)
 
+Một mã QR hiện ra trong 3 phút.
+
+![Trên máy tính: mã QR để gửi khóa, trong mã không có khóa](./7-desk-key-qr.jpg)
+
+**Bước 2: quét trên điện thoại.** Mở **Khóa SSH → Trên máy này**, chạm nút máy ảnh và quét mã. Điện thoại hiện 6 số.
+
 ![Điện thoại quét mã rồi hiện 6 số](./5-phone-key-receive.jpg)
 
-![Gõ 6 số của điện thoại trên máy tính](./6-desk-key-confirm.jpg)
+**Bước 3: gõ 6 số trên máy tính.** Máy tính cho biết điện thoại nào đang xin nhận. Gõ 6 số của nó rồi bấm **Gửi khóa**.
 
-Mã QR không chứa khóa. Khóa chỉ được gửi sau khi bạn gõ đúng 6 số, và được mã hóa riêng cho chiếc điện thoại đó; davish.app chuyển giúp nhưng không đọc được.
+![Trên máy tính: gõ 6 số đang hiện trên điện thoại](./6-desk-key-confirm.jpg)
+
+![Trên máy tính: đã gửi khóa tới điện thoại](./8-desk-key-sent.jpg)
+
+Khóa hiện trên điện thoại và dùng được cho server như mọi khóa khác.
+
+### Vì sao khóa không thể tới nhầm điện thoại
+
+Khóa SSH riêng là thứ bạn ít muốn gửi nhầm chỗ nhất, nên thiết kế bắt đầu từ đó. Không có bí mật nào giấu trong Davish mà chỉ "app thật" biết: mã nguồn công khai, thứ gì giấu trong app thì ai cũng đọc được. An toàn đến từ các khóa sinh riêng cho từng lần gửi, và từ chính bạn.
+
+- **Mã QR không chứa khóa.** Nó chỉ chứa mã một ô dùng một lần, một bí mật ngẫu nhiên, và một khóa công khai máy tính sinh riêng cho lần gửi này.
+- **Điện thoại phải chứng minh đã quét mã.** Nó trả lời bằng khóa dùng một lần của nó, kèm một dấu tính từ bí mật trong mã. Trả lời không có dấu đó thì bị từ chối.
+- **Bạn gõ 6 số, không bấm Duyệt.** Hai bên tính ra cùng 6 số từ hai khóa dùng một lần. Một điện thoại không phải cái trên tay bạn, hay bất cứ thứ gì chen vào giữa, sẽ hiện số khác. Sai 3 lần thì dừng.
+- **Có thiết bị thứ hai là dừng.** Nếu ai khác quét cùng mã (mã hiện trên màn hình, ai đó chụp lại), máy tính dừng, không gửi gì và báo mã có thể đã bị nhìn thấy.
+- **Chỉ khi đó khóa mới được mã hóa**, bằng XChaCha20-Poly1305, cho đúng khóa dùng một lần của điện thoại đó. Nó đi qua davish.app, nơi chỉ thấy một ô, hai khóa công khai và bản mã, giữ trong bộ nhớ tối đa 3 phút, và không đọc được khóa. Việc này không cần tài khoản.
+- Khóa có passphrase thì vẫn giữ passphrase; điện thoại hỏi khi dùng khóa.
+
+### Có phải cách an toàn nhất?
+
+Không, và app nói rõ điều đó. Khóa tạo ngay trên điện thoại thì không bao giờ rời máy: chỉ nửa công khai của nó lên server. Gửi khóa là đường tắt khi khóa mà server đã tin đang nằm trên máy tính của bạn. Cả hai cách đều có, chọn theo từng khóa.
 
 ## Gặp lỗi hay cần thêm chi tiết?
 
 Hướng dẫn đầy đủ nằm ở trang [Kết nối từ điện thoại](https://davish.app/vi/docs/start/phone/). Vì đây là bản xem trước, rất mong bạn [mở issue](https://github.com/2hjaito/davish/issues) khi thấy chỗ nào chưa ổn, kèm tên máy và phiên bản Android hoặc iOS.
+
+Thiết kế của phần gửi khóa ghi trong ADR 0053 của repo Davish, code ở `internal/keyx`.
