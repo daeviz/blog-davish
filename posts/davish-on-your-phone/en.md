@@ -84,20 +84,45 @@ That's it. From now on the phone logs in with its own key. If you lose the phone
 
 ## Send a key from the computer with a QR code
 
-If your computer already has a key the server accepts, you can send that key straight to the phone. This is new in **1.20.0**, and both the computer and the phone need it:
+If your computer already has a key the server accepts, you can send that key straight to the phone. This is new in **1.20.0**, and both the computer and the phone need it. No davish.app account is needed.
 
-1. On the computer, open **SSH keys → On this computer**, pick the key and choose **Send to phone**.
-2. On the phone, open **SSH keys → On this phone**, tap the camera and scan the code. The phone shows six digits.
-3. Type those digits on the computer and press **Send the key**.
+**Step 1: pick the key on the computer.** Open **SSH keys → On this computer**, pick the key and choose **Send to phone**.
 
 ![On the computer: a key picked in SSH keys, with the Send to phone button](./6-desk-key-pick-en.jpg)
 
+A QR code appears for three minutes.
+
+![On the computer: the QR code for sending a key, which does not hold the key](./7-desk-key-qr-en.jpg)
+
+**Step 2: scan it on the phone.** Open **SSH keys → On this phone**, tap the camera and scan the code. The phone shows six digits.
+
 ![The phone scans the code, then shows six digits](./5-phone-key-receive-en.jpg)
 
-![Typing the phone's six digits on the computer](./6-desk-key-confirm-en.jpg)
+**Step 3: type the digits on the computer.** The computer says which phone asked. Type its six digits and press **Send the key**.
 
-The QR code does not hold the key. The key is sent only after you type the right six digits, and it is encrypted for that one phone; davish.app passes it on but cannot read it.
+![On the computer: typing the six digits the phone shows](./6-desk-key-confirm-en.jpg)
+
+![On the computer: the key was sent to the phone](./8-desk-key-sent-en.jpg)
+
+The key appears on the phone, ready to use for a server like any other key.
+
+### Why the key cannot go to the wrong phone
+
+An SSH private key is the one thing you least want sent to the wrong place, so the design starts from that. There is no secret built into Davish that only "the real app" knows: the code is open source, and anything baked in can be read by anyone. The safety comes from keys made for each transfer and from you.
+
+- **The QR code holds no key.** It holds a one-time slot id, a random secret, and a public key the computer made for this transfer only.
+- **The phone proves it read the code.** It answers with its own one-time key and a tag computed from the secret in the code. An answer without that tag is refused.
+- **You type six digits, you do not tap Approve.** Both sides derive the same six digits from both one-time keys. A phone that is not the one in your hand, or anything sitting in the middle, shows different digits. Three wrong tries end the transfer.
+- **A second device ends it.** If anyone else scans the same code (it was on screen, someone took a photo), the computer stops, sends nothing and tells you the code may have been seen.
+- **Only then is the key sealed**, with XChaCha20-Poly1305, to that phone's one-time key. It passes through davish.app, which sees a slot, two public keys and ciphertext, keeps them in memory for at most three minutes, and cannot read the key. No account is needed for this.
+- A key with a passphrase keeps it; the phone asks for it when the key is used.
+
+### Is it the safest way?
+
+No, and the app says so. A key made on the phone itself never leaves it: only its public half goes to the server. Sending a key is the shortcut for when the key the servers already trust is on your computer. Both are there; pick per key.
 
 ## Something wrong, or want more detail?
 
 The full guide is at [Connect from your phone](https://davish.app/docs/start/phone/). This is a preview, so please [open an issue](https://github.com/2hjaito/davish/issues) when something is off, with your phone's model and its Android or iOS version.
+
+The design of sending a key is written up in ADR 0053 in the Davish repository, and the code is in `internal/keyx`.
